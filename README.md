@@ -1,8 +1,8 @@
-# Cervello
+# Brain
 
 A second brain for Claude Code, kept in an Obsidian vault.
 
-Claude Code forgets everything between sessions, except a small auto-memory folder per project, hidden in `~/.claude/projects/`. Cervello ("brain" in Italian) moves that memory into one Obsidian vault you can read, edit, link and sync, and adds plans and a daily journal on top.
+Claude Code forgets everything between sessions, except a small auto-memory folder per project, hidden in `~/.claude/projects/`. Brain moves that memory into one Obsidian vault you can read, edit, link and sync, and adds plans and a daily journal on top.
 
 ## What you get
 
@@ -12,7 +12,7 @@ Claude Code forgets everything between sessions, except a small auto-memory fold
 - **Plain Markdown.** Open it in Obsidian for the graph and backlinks, sync it with Syncthing, git or anything else.
 
 ```
-Cervello/
+Brain/
 ├── HOME.md          index, printed every session
 ├── memory/<project>/ one fact per note + MEMORY.md index
 ├── plans/           one plan per note, "To do.md" for open items
@@ -24,17 +24,17 @@ Cervello/
 Requires Claude Code, `bash`, `jq` and `rsync` (macOS or Linux).
 
 ```bash
-git clone https://github.com/blacktarsec/cervello.git
-cd cervello
-./install.sh                              # vault in ~/Cervello
-CERVELLO_VAULT=~/Documents/Brain ./install.sh   # or pick a path
+git clone https://github.com/blacktarsec/brain.git
+cd brain
+./install.sh                              # vault in ~/Brain
+BRAIN_VAULT=~/Documents/Brain ./install.sh   # or pick a path
 ```
 
 The installer:
 
 1. creates the vault from `template/` (never overwrites existing files);
-2. copies the skill to `~/.claude/skills/cervello` and the hook to `~/.claude/hooks/cervello.sh`;
-3. sets `env.CERVELLO_VAULT` and adds the SessionStart hook in `~/.claude/settings.json` (backup in `settings.json.bak`).
+2. copies the skill to `~/.claude/skills/brain` and the hook to `~/.claude/hooks/brain.sh`;
+3. sets `env.BRAIN_VAULT` and adds the SessionStart hook in `~/.claude/settings.json` (backup in `settings.json.bak`).
 
 Then open the vault folder in Obsidian and start a new Claude Code session.
 
@@ -51,7 +51,7 @@ The project name is the project path relative to your home folder, with every no
 
 ## Syncing across computers
 
-Sync the vault folder (Syncthing, iCloud, git…). Install Cervello on each computer with the same vault path relative to home: the hook relinks projects on its own.
+Sync the vault folder (Syncthing, iCloud, git…). Install Brain on each computer with the same vault path relative to home: the hook relinks projects on its own.
 
 ## Privacy
 
@@ -59,7 +59,7 @@ The vault holds what Claude learns about you and your projects. Keep it private:
 
 ## Uninstall
 
-Remove the hook entry and `env.CERVELLO_VAULT` from `~/.claude/settings.json`, delete `~/.claude/skills/cervello` and `~/.claude/hooks/cervello.sh`. To get memory back in place, replace each symlink in `~/.claude/projects/*/memory` with its folder from the vault.
+Remove the hook entry and `env.BRAIN_VAULT` from `~/.claude/settings.json`, delete `~/.claude/skills/brain` and `~/.claude/hooks/brain.sh`. To get memory back in place, replace each symlink in `~/.claude/projects/*/memory` with its folder from the vault.
 
 ## License
 

@@ -1,6 +1,6 @@
 #!/bin/bash
 # SessionStart hook: links this project's Claude memory into the vault and prints the vault index.
-V=${CERVELLO_VAULT:-$HOME/Cervello}
+V=${BRAIN_VAULT:-$HOME/Brain}
 [ -d "$V" ] || exit 0
 cwd=$(jq -r '.cwd // empty' 2>/dev/null); [ -n "$cwd" ] || cwd=$PWD
 p=$(printf '%s' "$cwd" | sed 's/[^A-Za-z0-9]/-/g')
@@ -16,9 +16,9 @@ if [ ! -L "$M" ] && [ -d "$V/memory/$n" ] && { [ ! -e "$M" ] || [ -z "$(ls -A "$
 fi
 # Memory folder with notes, not linked yet: move it into the vault and leave a link.
 if [ -d "$M" ] && [ ! -L "$M" ] && [ -n "$(ls -A "$M")" ] && [ ! -e "$V/memory/$n" ]; then
-  mv -- "$M" "$V/memory/$n" && ln -s -- "$V/memory/$n" "$M" && echo "Cervello: moved this project's memory to memory/$n (add it to HOME.md)."
+  mv -- "$M" "$V/memory/$n" && ln -s -- "$V/memory/$n" "$M" && echo "Brain: moved this project's memory to memory/$n (add it to HOME.md)."
 fi
-echo "=== CERVELLO ($V): search first, write after ==="
+echo "=== BRAIN ($V): search first, write after ==="
 echo "This project's memory: $( [ -L "$M" ] && readlink "$M" || echo 'not linked yet')"
 cat "$V/HOME.md"
 exit 0

@@ -1,12 +1,12 @@
 ---
-name: cervello
-description: Use the Cervello Obsidian vault as Claude's long-term memory. Use at the start of any real task (search the vault for memories, plans and journal entries about it), whenever a durable fact, decision or user preference comes up (save it), when work spans several steps (keep a plan note with checkboxes), and when finishing real work (write a journal line). Also use when the user says "remember", "what did we do", "where were we", or asks about past sessions.
+name: brain
+description: Use the Brain Obsidian vault as Claude's long-term memory. Use at the start of any real task (search the vault for memories, plans and journal entries about it), whenever a durable fact, decision or user preference comes up (save it), when work spans several steps (keep a plan note with checkboxes), and when finishing real work (write a journal line). Also use when the user says "remember", "what did we do", "where were we", or asks about past sessions.
 ---
 
-# Cervello
+# Brain
 
-Cervello ("brain" in Italian) is an Obsidian vault that holds Claude's memory across sessions, projects and computers.
-The vault path is in `$CERVELLO_VAULT` (set in `~/.claude/settings.json`, default `~/Cervello`). The SessionStart hook already printed the path, `HOME.md` and this project's memory folder.
+Brain is an Obsidian vault that holds Claude's memory across sessions, projects and computers.
+The vault path is in `$BRAIN_VAULT` (set in `~/.claude/settings.json`, default `~/Brain`). The SessionStart hook already printed the path, `HOME.md` and this project's memory folder.
 
 ## Layout
 
@@ -19,7 +19,7 @@ The vault path is in `$CERVELLO_VAULT` (set in `~/.claude/settings.json`, defaul
 
 ## Before a task
 
-1. Search: `grep -ril "<keyword>" "$CERVELLO_VAULT"/{memory,plans,journal}`.
+1. Search: `grep -ril "<keyword>" "$BRAIN_VAULT"/{memory,plans,journal}`.
 2. Read only the notes that match. Do not load the whole vault.
 3. Memories describe the past. Check that files, flags and paths they name still exist before relying on them.
 

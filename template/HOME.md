@@ -1,4 +1,4 @@
-# Cervello
+# Brain
 
 Claude's second brain. Facts, rules, plans and what was done.
 
