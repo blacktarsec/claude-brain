@@ -1,4 +1,4 @@
-# Brain
+# Claude Brain
 
 A second brain for Claude Code, kept in an Obsidian vault.
 
@@ -24,8 +24,8 @@ Brain/
 Requires Claude Code, `bash`, `jq` and `rsync` (macOS or Linux).
 
 ```bash
-git clone https://github.com/blacktarsec/brain.git
-cd brain
+git clone https://github.com/blacktarsec/claude-brain.git
+cd claude-brain
 ./install.sh                              # vault in ~/Brain
 BRAIN_VAULT=~/Documents/Brain ./install.sh   # or pick a path
 ```
